@@ -9,4 +9,8 @@ export class DogService {
     public getName(): string {
         return "REKS"
     }
+
+    public modifyDetail(): string{
+        return "Succesfully Modified"
+    }
 }

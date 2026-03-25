@@ -1,4 +1,4 @@
-import { Controller, Get, Req } from '@nestjs/common';
+import { Body, Controller, Get, Post, Req } from '@nestjs/common';
 import { DogService } from './dog.service';
 import type { Request } from 'express';
 
@@ -17,4 +17,11 @@ export class DogController {
             console.log("query:", request.query) //req orqali kelgan query @Query() query: any || @Query("id") id: string
             return this.dogService.getName();
          }
+
+         @Post("edit") //http://localhost:3000/dog/name/123/456?name=reks&page=7
+         public modifyDetail(@Body() body:any ):string { //name ichiga requestdan kelayotgan datani qabul qilish uchun expresdan Requestni qabul qilamiz
+            console.log("body:", body) //req orqali kelgan query @Query() query: any || @Query("id") id: string
+            return this.dogService.modifyDetail();
+         }
+
 }
